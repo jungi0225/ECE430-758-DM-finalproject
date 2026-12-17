@@ -1,0 +1,8 @@
+{
+  "loader_cnn_state_dict_equal": true,
+  "sampler_cnn_max_abs_diff_px": 0.0,
+  "sampler_cnn_bit_identical": true,
+  "sampler_trf_max_abs_diff_px": 0.0,
+  "sampler_trf_bit_identical": true,
+  "env_max_abs_diff": 0.0
+}

@@ -1,0 +1,24 @@
+{
+ "mix3_k9": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 9,
+  "ensemble": [
+   "train_0",
+   "train_1",
+   "train_2"
+  ],
+  "mixture": true
+ }
+}

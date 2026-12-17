@@ -1,0 +1,251 @@
+{
+ "mpf_k4": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 4,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  }
+ },
+ "mpf_k2": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 2,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  }
+ },
+ "mpf_k16": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 16,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  }
+ },
+ "mpf_k8_anc10": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 1.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  }
+ },
+ "mpf_k8_dpmpp10": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  }
+ },
+ "mpf_k4_n20": {
+  "sampler": "ddim",
+  "steps": 20,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 4,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  }
+ },
+ "mpf_k2_anc50": {
+  "sampler": "ddim",
+  "steps": 50,
+  "spacing": "trailing",
+  "eta": 1.0,
+  "K": 2,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  }
+ },
+ "mpf_k8_it13": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.3
+ },
+ "rand_k8": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "proposal": "random"
+ },
+ "rand_k64": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 64,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "proposal": "random"
+ },
+ "mis_r12": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "agent_radius": 12
+  }
+ },
+ "mis_r18": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "agent_radius": 18
+  }
+ },
+ "mis_s27": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "block_scale": 27
+  }
+ },
+ "mis_s33": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "block_scale": 33
+  }
+ },
+ "mis_kp3": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "kp_noise": 3.0
+  }
+ },
+ "mis_kp10": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "kp_noise": 10.0
+  }
+ }
+}

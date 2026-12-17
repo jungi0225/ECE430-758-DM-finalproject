@@ -1,0 +1,70 @@
+{
+ "ddim10": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0
+ },
+ "k8_medoid": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "medoid"
+ },
+ "k8_coherent": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "coherent",
+  "coh_rho": 0.5
+ },
+ "k8_coherent_r1": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "coherent",
+  "coh_rho": 1.0
+ },
+ "k8_sim_final": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "final"
+ },
+ "k8_sim_max": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "max"
+ },
+ "k8_sim_kpdist": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist"
+ },
+ "k8_sim_max_kpdist": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "max_kpdist"
+ }
+}

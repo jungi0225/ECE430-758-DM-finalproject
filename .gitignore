@@ -1,0 +1,37 @@
+# Whitelist: only the files of the submitted mini-project are tracked.  Everything else in this
+# folder (virtual environment, upstream checkout, checkpoints, earlier pilots) is local.
+/*
+!/.gitignore
+!/README.md
+!/setup.sh
+!/make_paper.sh
+!/requirements.txt
+!/requirements.lock.txt
+!/assets.json
+!/tools/
+!/improve/
+!/paper/
+
+# inside the tracked folders
+__pycache__/
+*.pyc
+/improve/cache/
+/improve/.gpu
+/improve/logs/*.log
+/improve/logs/*.out
+!/improve/logs/gpu_time.log
+/improve/results/dev_*/*__traces.npz
+/improve/analysis/out/explain/explain_ko.png
+/paper/build/
+# the submitted PDF carries the student ID, which stays out of the public repository;
+# `bash make_paper.sh` rebuilds the PDF without that line
+/paper/main.pdf
+/paper/author_private.tex
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.bbl
+/paper/*.blg
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz

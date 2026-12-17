@@ -1,0 +1,144 @@
+{
+ "cnn": {
+  "paper_best": 0.95,
+  "paper_last10": 0.91,
+  "ours_se_sampling": 0.0021053565047604926,
+  "sd_single_eval": [
+   0.005168325475086508,
+   0.02308162177739066
+  ],
+  "log_mean_of_max": 0.9455676971184527,
+  "log_mean_of_last10": 0.9076540381329393,
+  "logged_mean_of_released": 0.9399550742471533,
+  "ours_mean": 0.9094633912049582,
+  "ours_ci": [
+   0.8698983846578086,
+   0.9454618983544475
+  ],
+  "per_ckpt": [
+   {
+    "ckpt": "train_0",
+    "epoch": 550,
+    "logged_at_epoch": 0.9688232541668276,
+    "logged_neighbours_mean": 0.9185425270091793,
+    "rank_of_released_in_log": 2,
+    "log_max": 0.9731542221386733,
+    "log_last10": 0.9445513401609995,
+    "n_log_evals": 90,
+    "ours_mean": 0.9202528850415614,
+    "ours_sd_over_seeds": 0.02308162177739066,
+    "ours_min": 0.8648207067005671,
+    "ours_max": 0.9583326703743468,
+    "n_sampling_seeds": 20,
+    "success_rate": 0.58,
+    "frac_seeds_at_or_above_logged": 0.0
+   },
+   {
+    "ckpt": "train_1",
+    "epoch": 1400,
+    "logged_at_epoch": 0.9481818459478712,
+    "logged_neighbours_mean": 0.9126320659651185,
+    "rank_of_released_in_log": 2,
+    "log_max": 0.9522856264391902,
+    "log_last10": 0.8887011535020759,
+    "n_log_evals": 90,
+    "ours_mean": 0.9108769557105936,
+    "ours_sd_over_seeds": 0.01543961884548236,
+    "ours_min": 0.8786498239572335,
+    "ours_max": 0.9343367628671075,
+    "n_sampling_seeds": 20,
+    "success_rate": 0.739,
+    "frac_seeds_at_or_above_logged": 0.0
+   },
+   {
+    "ckpt": "train_2",
+    "epoch": 3000,
+    "logged_at_epoch": 0.9028601226267611,
+    "logged_neighbours_mean": 0.8938853621474667,
+    "rank_of_released_in_log": 4,
+    "log_max": 0.9112632427774946,
+    "log_last10": 0.8897096207357424,
+    "n_log_evals": 90,
+    "ours_mean": 0.8972603328627194,
+    "ours_sd_over_seeds": 0.005168325475086508,
+    "ours_min": 0.8877428579048481,
+    "ours_max": 0.9030356755416601,
+    "n_sampling_seeds": 20,
+    "success_rate": 0.689,
+    "frac_seeds_at_or_above_logged": 0.1
+   }
+  ],
+  "success_rate": 0.6693333333333333
+ },
+ "trf": {
+  "paper_best": 0.95,
+  "paper_last10": 0.79,
+  "ours_se_sampling": 0.002262591855542967,
+  "sd_single_eval": [
+   0.013519029428266794,
+   0.019928881346860643
+  ],
+  "log_mean_of_max": 0.9546338864221523,
+  "log_mean_of_last10": 0.7863719894055469,
+  "logged_mean_of_released": 0.9511489410239705,
+  "ours_mean": 0.9266097224998632,
+  "ours_ci": [
+   0.9114469518190724,
+   0.9400274725671026
+  ],
+  "per_ckpt": [
+   {
+    "ckpt": "train_0",
+    "epoch": 850,
+    "logged_at_epoch": 0.9671220487369615,
+    "logged_neighbours_mean": 0.9267605061946427,
+    "rank_of_released_in_log": 2,
+    "log_max": 0.967891855758556,
+    "log_last10": 0.7698080501882113,
+    "n_log_evals": 90,
+    "ours_mean": 0.9320164466588459,
+    "ours_sd_over_seeds": 0.018481165397206217,
+    "ours_min": 0.8876864914884789,
+    "ours_max": 0.9650066846508143,
+    "n_sampling_seeds": 20,
+    "success_rate": 0.361,
+    "frac_seeds_at_or_above_logged": 0.0
+   },
+   {
+    "ckpt": "train_1",
+    "epoch": 950,
+    "logged_at_epoch": 0.9519215230365401,
+    "logged_neighbours_mean": 0.9230356634567165,
+    "rank_of_released_in_log": 1,
+    "log_max": 0.9519215230365401,
+    "log_last10": 0.8045035657074641,
+    "n_log_evals": 90,
+    "ours_mean": 0.9255623363497885,
+    "ours_sd_over_seeds": 0.013519029428266794,
+    "ours_min": 0.8911925047813625,
+    "ours_max": 0.9425563717655718,
+    "n_sampling_seeds": 20,
+    "success_rate": 0.357,
+    "frac_seeds_at_or_above_logged": 0.0
+   },
+   {
+    "ckpt": "train_2",
+    "epoch": 750,
+    "logged_at_epoch": 0.9344032512984098,
+    "logged_neighbours_mean": 0.9147462794988328,
+    "rank_of_released_in_log": 3,
+    "log_max": 0.9440882804713608,
+    "log_last10": 0.7848043523209653,
+    "n_log_evals": 90,
+    "ours_mean": 0.9222503844909558,
+    "ours_sd_over_seeds": 0.019928881346860643,
+    "ours_min": 0.8872116762367803,
+    "ours_max": 0.9580407513409527,
+    "n_sampling_seeds": 20,
+    "success_rate": 0.316,
+    "frac_seeds_at_or_above_logged": 0.2
+   }
+  ],
+  "success_rate": 0.3446666666666667
+ }
+}

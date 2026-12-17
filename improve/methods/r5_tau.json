@@ -1,0 +1,128 @@
+{
+ "mpf_k8_dpmpp10_it15": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5
+ },
+ "mpf_k8_dpmpp10_it17": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.7
+ },
+ "mpf_k8_it17": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "eta": 0.0,
+  "init_temp": 1.7
+ },
+ "mpf_k8_dpmpp10_it20": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 2.0
+ },
+ "dpmpp10": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing"
+ },
+ "mpf_k4_dpmpp10_it15": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 4,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5
+ },
+ "mpf_k2_dpmpp10_it15": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 2,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5
+ },
+ "mpf_k16_dpmpp10_it15": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 16,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5
+ },
+ "mpf_k8_dpmpp10_it25": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "K": 8,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 2.5
+ }
+}

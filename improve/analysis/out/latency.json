@@ -1,0 +1,101 @@
+{
+ "cnn/ddpm100": {
+  "ms_median": 729.1782675310969,
+  "ms_p90": 730.3318935912102,
+  "nfe": 100,
+  "sequential_steps": 100,
+  "K": 1
+ },
+ "cnn/dpmpp_trail_20": {
+  "ms_median": 146.33394195698202,
+  "ms_p90": 146.49915900081396,
+  "nfe": 20,
+  "sequential_steps": 20,
+  "K": 1
+ },
+ "cnn/ddim_trail_10": {
+  "ms_median": 73.52137612178922,
+  "ms_p90": 73.6498735845089,
+  "nfe": 10,
+  "sequential_steps": 10,
+  "K": 1
+ },
+ "cnn/k8_denoise_only": {
+  "ms_median": 88.09088543057442,
+  "ms_p90": 88.17892335355282,
+  "nfe": 80,
+  "sequential_steps": 10,
+  "K": 8
+ },
+ "cnn/mp_k8": {
+  "ms_median": 147.7243979461491,
+  "ms_p90": 149.94369260966778,
+  "nfe": 80,
+  "sequential_steps": 10,
+  "K": 8
+ },
+ "cnn/mp_k16_n5": {
+  "ms_median": 162.07225783728063,
+  "ms_p90": 163.88697251677513,
+  "nfe": 80,
+  "sequential_steps": 5,
+  "K": 16
+ },
+ "cnn/mp_k16": {
+  "ms_median": 205.63297718763351,
+  "ms_p90": 207.4262185022235,
+  "nfe": 160,
+  "sequential_steps": 10,
+  "K": 16
+ },
+ "trf/ddpm100": {
+  "ms_median": 370.6855003256351,
+  "ms_p90": 371.67695802636445,
+  "nfe": 100,
+  "sequential_steps": 100,
+  "K": 1
+ },
+ "trf/dpmpp_trail_20": {
+  "ms_median": 73.09790281578898,
+  "ms_p90": 73.4212979208678,
+  "nfe": 20,
+  "sequential_steps": 20,
+  "K": 1
+ },
+ "trf/ddim_trail_10": {
+  "ms_median": 36.63517255336046,
+  "ms_p90": 36.84880184009671,
+  "nfe": 10,
+  "sequential_steps": 10,
+  "K": 1
+ },
+ "trf/k8_denoise_only": {
+  "ms_median": 45.92319205403328,
+  "ms_p90": 46.19982559233904,
+  "nfe": 80,
+  "sequential_steps": 10,
+  "K": 8
+ },
+ "trf/mp_k8": {
+  "ms_median": 83.02307268604636,
+  "ms_p90": 83.76732603646815,
+  "nfe": 80,
+  "sequential_steps": 10,
+  "K": 8
+ },
+ "trf/mp_k16_n5": {
+  "ms_median": 110.81148544326425,
+  "ms_p90": 111.29835983738303,
+  "nfe": 80,
+  "sequential_steps": 5,
+  "K": 16
+ },
+ "trf/mp_k16": {
+  "ms_median": 119.18177106417716,
+  "ms_p90": 120.21348802372813,
+  "nfe": 160,
+  "sequential_steps": 10,
+  "K": 16
+ },
+ "_gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+}

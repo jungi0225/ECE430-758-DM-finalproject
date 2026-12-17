@@ -1,0 +1,77 @@
+{
+ "note": "Files released by the Diffusion Policy authors (https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/); downloaded by tools/download_assets.py and verified by size and SHA-256.",
+ "files": [
+  {
+   "path": "checkpoints/train_0/epoch=0550-test_mean_score=0.969.ckpt",
+   "bytes": 1044185793,
+   "sha256": "f804e16575e261fa0b7e981da3f67741fc8517817734320d550e43a4182bf876",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_0/checkpoints/epoch=0550-test_mean_score=0.969.ckpt"
+  },
+  {
+   "path": "sources/train_0/logs.json.txt",
+   "bytes": 22354367,
+   "sha256": "f89ca0f33097338c05449418e1ebff80f36698af3d997b64d43e21dd2712c180",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_0/logs.json.txt"
+  },
+  {
+   "path": "checkpoints/train_1/epoch=1400-test_mean_score=0.948.ckpt",
+   "bytes": 1044185793,
+   "sha256": "baab403e71f301cbb1a44f33f345ffc49e914ac796edaf803e265be6d6f8bdbe",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_1/checkpoints/epoch=1400-test_mean_score=0.948.ckpt"
+  },
+  {
+   "path": "sources/train_1/logs.json.txt",
+   "bytes": 22356734,
+   "sha256": "b9504215ead8779851296bd7b2db3c85d83fd079019aee686877406d268c97e9",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_1/logs.json.txt"
+  },
+  {
+   "path": "checkpoints/train_2/epoch=3000-test_mean_score=0.903.ckpt",
+   "bytes": 1044185793,
+   "sha256": "429b54c8430cb4f815eb00b0e1130b0e3b3a31d5a3c5aa9ba61d7d502bef045c",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_2/checkpoints/epoch=3000-test_mean_score=0.903.ckpt"
+  },
+  {
+   "path": "sources/train_2/logs.json.txt",
+   "bytes": 22358453,
+   "sha256": "2c4c55ee8361af2820e37704f33215d2221c9ade75dddeaffe0cf65cdc4c4186",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_cnn/train_2/logs.json.txt"
+  },
+  {
+   "path": "transformer/checkpoints/train_0/epoch=0850-test_mean_score=0.967.ckpt",
+   "bytes": 143687633,
+   "sha256": "fa302d345467ef5927d60f3fd7cdd222e1ee8fda52216ca64323a08e2ce700a8",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_0/checkpoints/epoch=0850-test_mean_score=0.967.ckpt"
+  },
+  {
+   "path": "transformer/sources/train_0/logs.json.txt",
+   "bytes": 37899480,
+   "sha256": "0a2443f2a09c55346fe98ac195ec2db2ef30d076005afec35bc2b8380151d6ec",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_0/logs.json.txt"
+  },
+  {
+   "path": "transformer/checkpoints/train_1/epoch=0950-test_mean_score=0.952.ckpt",
+   "bytes": 143687633,
+   "sha256": "5160ea6cbeb9de999e5ed4804c2e932fd6508c6663bea907f5c30478750aa508",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_1/checkpoints/epoch=0950-test_mean_score=0.952.ckpt"
+  },
+  {
+   "path": "transformer/sources/train_1/logs.json.txt",
+   "bytes": 37895165,
+   "sha256": "a48add0f2951f88e95e16fc0716c898db2415e0f99aa8996e38b776969640bff",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_1/logs.json.txt"
+  },
+  {
+   "path": "transformer/checkpoints/train_2/epoch=0750-test_mean_score=0.934.ckpt",
+   "bytes": 143687633,
+   "sha256": "5463621b53aa3ef9c96df6c410f52e4441ee84bee4111fd22bfd20fb950c9cc6",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_2/checkpoints/epoch=0750-test_mean_score=0.934.ckpt"
+  },
+  {
+   "path": "transformer/sources/train_2/logs.json.txt",
+   "bytes": 37899061,
+   "sha256": "c00f2e7166a3bfaa8dcd0c7e184ba088d22e7f921fe1366318c840577cda3248",
+   "url": "https://diffusion-policy.cs.columbia.edu/data/experiments/low_dim/pusht/diffusion_policy_transformer/train_2/logs.json.txt"
+  }
+ ]
+}

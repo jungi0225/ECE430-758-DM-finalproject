@@ -1,0 +1,57 @@
+{
+ "frozen_utc_samplers": "2026-12-02T12:26:38+00:00",
+ "purpose": "Confirmatory evaluation. Every method/hyper-parameter choice was made on development states 9500000-9500199 (sampling seeds 0-3); nothing below is changed after looking at these results.",
+ "evaluation_sets": {
+  "test": "each checkpoint's own 50 test initial states (train_0: 4300000-49, train_1: 4400000-49, train_2: 4500000-49)",
+  "hold": "initial states 9600000-9600199, shared by all checkpoints, never used before this protocol"
+ },
+ "sampling_seeds": {
+  "test/ddpm100": "100-119",
+  "test/others": "100-107",
+  "hold/all": "100-101"
+ },
+ "baseline": "ddpm100 = upstream predict_action: 100-step ancestral sampling, one sample per decision",
+ "metrics": [
+  "mean score = mean over episodes of max_t min(coverage_t/0.95, 1)  (official metric)",
+  "success rate = fraction of episodes with score 1",
+  "denoiser evaluations (NFE) per decision"
+ ],
+ "statistics": "initial state = cluster; sampling seeds averaged per state; paired differences to ddpm100 on common (checkpoint, state); 95% percentile CI from 10000 stratified (per checkpoint) cluster-bootstrap resamples, seed 731",
+ "track_E_fast_sampling": {
+  "methods_file": "methods/final_samplers.json",
+  "H1": "dpmpp_trail_20 is non-inferior to ddpm100 with margin 0.01 (lower CI bound of the paired difference > -0.01) on the hold set, for each architecture",
+  "secondary": "score-vs-steps curves for ddim (trailing / leading), dpm-solver++(2M), ancestral"
+ },
+ "methods_sha256": {
+  "final_samplers.json": "bc85ce99d6b5e89561c02714570c0fecb93df1dcbe72e3eae2663000fae9c813",
+  "final_mp.json": "c3e95010712ecfe19ce0a0bac5eba7e5d9eec7a33a0071ada7a219502fc012b5",
+  "final_mix.json": "21462d92b3aa1d120f2b91e95fb90c166976162c4131d33de39ad1fae3dd1d37",
+  "final_cnn_only.json": "1db21eacbc4146bfea627f097327a524b3fc2c2506f8e83869e156d087aba50f"
+ },
+ "frozen_utc_model_predictive": "2026-12-02T12:30:44+00:00",
+ "track_S_model_predictive_best_of_K": {
+  "methods_files": [
+   "methods/final_mp.json",
+   "methods/final_mix.json",
+   "methods/final_cnn_only.json"
+  ],
+  "main_method": "mp_k8: K=8 candidates, DDIM 10 steps (trailing), initial-noise temperature 1.5, look-ahead over all predicted actions in the Push-T simulator re-initialised from the two observed frames (rigid keypoint fit, finite-difference velocities), reward = - mean keypoint distance to goal, execute 8 actions",
+  "choices_made_on_dev": {
+   "tau": "1.5 (CNN: 1.0/1.15/1.3/1.5/2.0 -> .944/.945/.951/.962/collapse; Transformer: 1.0/1.15/1.3/1.5/1.7/2.0 -> .944/.969/.973/.989/.991/.986)",
+   "reward": "dense keypoint distance (sparse coverage reward was much weaker)",
+   "look_ahead": "all predicted actions (slightly better than the executed chunk)",
+   "sampler": "DDIM-10 (DPM-Solver++ equal at tau=1.5 for the Transformer)"
+  },
+  "H2": "mp_k8 has a higher mean score than ddpm100 (lower 95% CI bound of the paired difference > 0) on the hold set, for each architecture; success rate is the secondary endpoint",
+  "H3": "imagine_k8 (CNN: reward from the policy's own imagined observations) vs ddpm100 and vs k1_tau; dev result was negative and is expected to stay negative",
+  "ablations": [
+   "K in {1,2,4,8,16}",
+   "tau 1.0 vs 1.5",
+   "breadth vs depth at <=100 NFE: mp_k16_n5, mp_k8, mp_k4_n20, mp_k2_n50, ddpm100",
+   "scoring model: simulator / 10 px keypoint noise / wrong pusher radius / policy imagination / none (medoid)",
+   "proposal: policy / mixture of the three seeds (mix3_k9) / random straight lines (rand_k64)",
+   "sampler (mp_k8_dpmpp), look-ahead length (mp_k8_exec), reward type (mp_k8_cov)"
+  ],
+  "mixture_note": "mix3_k9 is one policy; on the hold set it is run once and compared with the per-state average of the three checkpoints' baselines; on the test set it is run on each checkpoint's own test states"
+ }
+}

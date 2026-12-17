@@ -1,0 +1,62 @@
+{
+ "mps_k8": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "sim_metric": "kpdist_succ",
+  "sim_h": "full"
+ },
+ "mpt_k8_j2": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "sim_metric": "trunc",
+  "trunc_min": 2
+ },
+ "mpt_k8_j4": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "sim_metric": "trunc",
+  "trunc_min": 4
+ },
+ "mpt_k8_j1": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "sim",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "sim_metric": "trunc",
+  "trunc_min": 1
+ }
+}

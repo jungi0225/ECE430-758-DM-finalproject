@@ -1,0 +1,212 @@
+{
+ "ddim10_s99_e9": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 99,
+  "t_end": 9,
+  "eta": 0.0
+ },
+ "ddim10_s97_e7": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 97,
+  "t_end": 7,
+  "eta": 0.0
+ },
+ "ddim10_s95_e5": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 5,
+  "eta": 0.0
+ },
+ "ddim10_s95_e9": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 9,
+  "eta": 0.0
+ },
+ "ddim10_s93_e3": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 93,
+  "t_end": 3,
+  "eta": 0.0
+ },
+ "ddim10_s90_e0": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 90,
+  "t_end": 0,
+  "eta": 0.0
+ },
+ "ddim10_s95_e0": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 0,
+  "eta": 0.0
+ },
+ "ddim10_s85_e5": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 85,
+  "t_end": 5,
+  "eta": 0.0
+ },
+ "ddim5_s99_e19": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 99,
+  "t_end": 19,
+  "eta": 0.0
+ },
+ "ddim5_s97_e7": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 97,
+  "t_end": 7,
+  "eta": 0.0
+ },
+ "ddim5_s95_e5": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 5,
+  "eta": 0.0
+ },
+ "ddim5_s95_e9": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 9,
+  "eta": 0.0
+ },
+ "ddim5_s93_e3": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 93,
+  "t_end": 3,
+  "eta": 0.0
+ },
+ "ddim5_s90_e0": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 90,
+  "t_end": 0,
+  "eta": 0.0
+ },
+ "ddim5_s95_e0": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 0,
+  "eta": 0.0
+ },
+ "ddim5_s85_e5": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "t_start": 85,
+  "t_end": 5,
+  "eta": 0.0
+ },
+ "ddim20_s99_e4": {
+  "sampler": "ddim",
+  "steps": 20,
+  "spacing": "custom",
+  "t_start": 99,
+  "t_end": 4,
+  "eta": 0.0
+ },
+ "ddim20_s97_e2": {
+  "sampler": "ddim",
+  "steps": 20,
+  "spacing": "custom",
+  "t_start": 97,
+  "t_end": 2,
+  "eta": 0.0
+ },
+ "ddim20_s95_e0": {
+  "sampler": "ddim",
+  "steps": 20,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 0,
+  "eta": 0.0
+ },
+ "anc_trail_25": {
+  "sampler": "ddim",
+  "steps": 25,
+  "spacing": "trailing",
+  "eta": 1.0
+ },
+ "dpmpp_trail_25": {
+  "sampler": "dpmpp2m",
+  "steps": 25,
+  "spacing": "trailing"
+ },
+ "anc_trail_32": {
+  "sampler": "ddim",
+  "steps": 32,
+  "spacing": "trailing",
+  "eta": 1.0
+ },
+ "dpmpp_trail_32": {
+  "sampler": "dpmpp2m",
+  "steps": 32,
+  "spacing": "trailing"
+ },
+ "eta05_trail_20": {
+  "sampler": "ddim",
+  "steps": 20,
+  "spacing": "trailing",
+  "eta": 0.5
+ },
+ "anc10_s95_e5": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 5,
+  "eta": 1.0
+ },
+ "anc20_s97_e2": {
+  "sampler": "ddim",
+  "steps": 20,
+  "spacing": "custom",
+  "t_start": 97,
+  "t_end": 2,
+  "eta": 1.0
+ },
+ "dpmpp10_s95_e5": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "custom",
+  "t_start": 95,
+  "t_end": 5
+ },
+ "dpmpp20_s97_e2": {
+  "sampler": "dpmpp2m",
+  "steps": 20,
+  "spacing": "custom",
+  "t_start": 97,
+  "t_end": 2
+ }
+}

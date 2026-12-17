@@ -1,0 +1,247 @@
+{
+ "mp_k8_cov": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "final",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 8
+ },
+ "mp_k8_exec": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": null,
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 8
+ },
+ "mp_k8_dpmpp": {
+  "sampler": "dpmpp2m",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 8
+ },
+ "mp_k8_radius12": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "agent_radius": 12
+  },
+  "init_temp": 1.5,
+  "K": 8
+ },
+ "mp_k8_noise10": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd",
+   "kp_noise": 10.0
+  },
+  "init_temp": 1.5,
+  "K": 8
+ },
+ "mp_k16_n5": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 16,
+  "t_start": 95,
+  "t_end": 5
+ },
+ "mp_k2_n50": {
+  "sampler": "ddim",
+  "steps": 50,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 2
+ },
+ "mp_k4_n20": {
+  "sampler": "ddim",
+  "steps": 20,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 4
+ },
+ "rand_k64": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.0,
+  "K": 64,
+  "proposal": "random"
+ },
+ "medoid_k8": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "medoid",
+  "init_temp": 1.5
+ },
+ "mp_k8_tau1": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.0,
+  "K": 8
+ },
+ "k1_tau": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "init_temp": 1.5
+ },
+ "mp_k16": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 16
+ },
+ "mp_k4": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 4
+ },
+ "mp_k2": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 2
+ },
+ "mp_k8": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 8
+ }
+}

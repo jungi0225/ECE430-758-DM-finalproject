@@ -1,0 +1,19 @@
+{
+ "k8_goal": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "goal"
+ },
+ "k8_goal15": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "goal",
+  "goal_index": 15
+ }
+}

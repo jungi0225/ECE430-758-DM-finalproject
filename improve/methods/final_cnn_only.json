@@ -1,0 +1,19 @@
+{
+ "imagine_k8": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "goal",
+  "init_temp": 1.5
+ },
+ "imagine_k8_tau1": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "select": "goal"
+ }
+}

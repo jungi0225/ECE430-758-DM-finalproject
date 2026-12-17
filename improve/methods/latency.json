@@ -1,0 +1,72 @@
+{
+ "ddpm100": {},
+ "dpmpp_trail_20": {
+  "sampler": "dpmpp2m",
+  "steps": 20,
+  "spacing": "trailing"
+ },
+ "ddim_trail_10": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0
+ },
+ "k8_denoise_only": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "K": 8,
+  "init_temp": 1.5
+ },
+ "mp_k8": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 8
+ },
+ "mp_k16_n5": {
+  "sampler": "ddim",
+  "steps": 5,
+  "spacing": "custom",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 16,
+  "t_start": 95,
+  "t_end": 5
+ },
+ "mp_k16": {
+  "sampler": "ddim",
+  "steps": 10,
+  "spacing": "trailing",
+  "eta": 0.0,
+  "select": "sim",
+  "sim_metric": "kpdist",
+  "sim_h": "full",
+  "sim_opt": {
+   "src": "obs",
+   "agent_vel": "fd",
+   "block_vel": "fd"
+  },
+  "init_temp": 1.5,
+  "K": 16
+ }
+}

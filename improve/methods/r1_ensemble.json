@@ -1,0 +1,1 @@
+{"ens3_ddim10": {"sampler":"ddim","steps":10,"spacing":"trailing","eta":0.0,"ensemble":["train_0","train_1","train_2"]}, "ens3_ddpm100": {"ensemble":["train_0","train_1","train_2"]}}
