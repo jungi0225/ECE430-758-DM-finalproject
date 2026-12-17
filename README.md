@@ -78,17 +78,18 @@ All commands run in `improve/` and read the stored per-episode results; none nee
 | Figure 2 (one decision of the planner) | `../.venv/bin/python analysis/fig_method.py` | `paper/figs/fig_method.pdf` |
 | Table 2 (all methods, both state sets) | `../.venv/bin/python analysis/final_summary.py > analysis/out/final_summary.txt` | `analysis/out/final_summary.{json,txt}` |
 | Figure 3 (depth, breadth, fixed budget) | `../.venv/bin/python analysis/fig_budget.py` | `paper/figs/fig_budget.pdf` |
-| Figure 4 (ablation, imagination) | `../.venv/bin/python analysis/fig_why.py` | `paper/figs/fig_why.pdf` |
+| Figure 4 (ablation, imagination) | `../.venv/bin/python analysis/fig_why.py` | `paper/figs/fig_why.pdf`, `analysis/out/fig_why.json` |
 | Section 4, "Remaining failures" | `../.venv/bin/python analysis/failure_anatomy.py` | `analysis/out/failure_anatomy.json` |
 | every number in the text, table bodies | `../.venv/bin/python analysis/paper_numbers.py` | `paper/numbers.tex`, `paper/tab_*.tex` |
 | the PDF | `bash ../paper/build.sh` | `paper/main.pdf` |
 
-No number in the report is typed by hand: the LaTeX source refers to keys of `paper/numbers.tex`,
-and an unknown key stops the build.
+No result of our runs is typed by hand: the LaTeX source refers to keys of `paper/numbers.tex`,
+and an unknown key stops the build. `analysis/paper_numbers.py` also asserts the statements that the
+report makes in words (for example "grows monotonically").
 
 ## Re-running the experiments (GPU)
 
-About 5 GPU-hours on one RTX PRO 6000 for everything; finished result files are reused, so delete
+About 5 GPU-hours on one RTX PRO 6000 for all runs in `improve/`; finished result files are reused, so delete
 a file (or a folder under `improve/results/`) to recompute it.
 
 ```bash

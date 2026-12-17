@@ -1,4 +1,4 @@
-"""Figure 2 of the report: where should the denoising budget of one decision go?
+"""Figure 3 of the report: where should the denoising budget of one decision go?
 
   python analysis/fig_budget.py [hold|test]      -> paper/figs/fig_budget.pdf   (hold is the default)
 

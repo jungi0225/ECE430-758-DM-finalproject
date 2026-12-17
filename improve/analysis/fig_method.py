@@ -1,4 +1,4 @@
-"""Figure 1 of the report: one decision of the model-predictive best-of-K planner.
+"""Figure 2 of the report: one decision of the model-predictive best-of-K planner.
 
   python analysis/fig_method.py [episode.pkl] [decision]      -> paper/figs/fig_method.pdf
 

@@ -5,9 +5,9 @@
 \usepackage[preprint]{neurips_2026}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\PassOptionsToPackage{hyphens}{url}  % the repository link may break after a hyphen
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
 \usepackage{url}
+\renewcommand{\ttdefault}{txtt}  % Type 1 typewriter font for the link (the default would be a bitmap font without cm-super)
 \usepackage{booktabs}
 \usepackage{amsfonts,amsmath}
 \usepackage{microtype}
@@ -20,7 +20,7 @@
 \renewcommand{\@noticestring}{Mini-project report for 430.758 Generative Diffusion Models (Fall 2026). Typeset with the NeurIPS 2026 style file; not a NeurIPS submission.}
 \makeatother
 
-% every number below is generated from stored rollouts by improve/analysis/paper_numbers.py
+% every result of our runs below is generated from stored rollouts by improve/analysis/paper_numbers.py
 \input{numbers.tex}
 \makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother % expandable \input for table bodies
 % Repository link: put the URL between the braces once the repository is online; empty = no link is printed.
@@ -49,8 +49,8 @@
 \maketitle
 
 \begin{abstract}
-Diffusion Policy generates every action chunk with 100 denoising steps.
-We reproduce its Push-T state policies from the released checkpoints and study how this per-decision budget is best spent.
+On Push-T, Diffusion Policy denoises every action chunk in 100 steps.
+We reproduce its state-based results from the released checkpoints and study how this per-decision budget is best spent.
 With 20 sampling seeds the policies score \N{r.cnn.ours} for the CNN and \N{r.trf.ours} for the Transformer denoiser, and the public training logs show that the published 0.95 is a maximum over \N{r.nevals} noisy evaluations per run.
 Fewer solver steps save time but improve the score by at most \N{depth.best.abs}.
 Several candidates help more.
@@ -120,10 +120,10 @@ Each checkpoint is run on its own 50 test states with 20 sampling seeds.
 
 \para{Results.}
 Table~\ref{tab:repro} shows that the public training logs reproduce the published numbers over the 4{,}500 epochs used in~\cite{chi2023diffusion}.
-Re-evaluated, the same weights score \N{r.cnn.ours} for the CNN and \N{r.trf.ours} for the Transformer, with success rates of \N{r.cnn.succ}\% and \N{r.trf.succ}\%.
+Re-evaluated, the released weights score \N{r.cnn.ours} for the CNN and \N{r.trf.ours} for the Transformer, with success rates of \N{r.cnn.succ}\% and \N{r.trf.succ}\%.
 We attribute the gap to 0.95 to a selection effect.
 The published best is the maximum of \N{r.nevals} evaluations per run, and a single evaluation of 50 episodes has a standard deviation of \N{r.sdlo} to \N{r.sdhi} over sampling seeds.
-In Figure~\ref{fig:repro} the logged scores of the released epochs lie above all 20 re-evaluations for \N{r.nclean} of the 6 checkpoints and within the top fifth for the other two.
+In Figure~\ref{fig:repro} the logged scores of the released epochs lie above all 20 re-evaluations for \N{r.nclean} of the 6 checkpoints and above \N{r.partial.below} of them for the other two.
 Where no maximum is taken the numbers agree, since the ten logged evaluations around each released epoch average within \N{r.nb.maxgap} of our re-evaluation.
 The Transformer's last-ten average is low because its runs degrade later in training.
 The test set is also small, with a 95\% interval of $\pm$\N{r.cnn.cihalf} for the CNN, so we judge the extension mainly on a larger held-out set.
@@ -168,7 +168,7 @@ Development runs already contradicted \hyp{3}, so we expected it to fail.
 \label{sec:results}
 
 \begin{table}[t]
-\caption{\textbf{Main results.} Score, success rate in percent, and paired score difference to the baseline. A method $a{\times}b$ ranks $a$ candidates of $b$ steps by the model or by the CNN's imagined keypoints at $\tau{=}1$.}
+\caption{\textbf{Main results.} Score, success rate in percent, and paired score difference to the baseline. Best of $a{\times}b$ ranks $a$ candidates of $b$ steps by the model at $\tau{=}1.5$ or by imagined keypoints at $\tau{=}1$.}
 \label{tab:main}
 \centering
 \small
@@ -201,31 +201,31 @@ The protocol's per-checkpoint resampling gives up to \N{ci.narrow.max}\% narrowe
 
 \para{Depth alone.}
 We first ask whether fewer solver steps can replace the 100-step baseline.
-Fewer steps save time but hardly raise the score, as Figure~\ref{fig:budget}a shows.
-No few-step sampler improves the CNN, and the largest gain for the Transformer is \N{depth.best.abs}.
-\hyp{1} holds for the Transformer but not for the CNN, whose interval at 20 steps extends beyond the margin of 0.01.
+Fewer steps save time but hardly raise the held-out score, as Figure~\ref{fig:budget}a shows.
+No few-step sampler improves the CNN there, and the largest gain for the Transformer is \N{depth.best.abs}.
+\hyp{1} holds on these states for the Transformer but not for the CNN, whose interval at 20 steps extends beyond the margin of 0.01.
 
 \para{Breadth with a reward.}
 We next test breadth with a reward.
 The best of eight 10-step candidates raises the held-out score from \N{h.cnn.ddpm100.score} to \N{h.cnn.mp_k8.score} for the CNN and from \N{h.trf.ddpm100.score} to \N{h.trf.mp_k8.score} for the Transformer, and the success rate from \N{h.cnn.ddpm100.succ}\% to \N{h.cnn.mp_k8.succ}\% and from \N{h.trf.ddpm100.succ}\% to \N{h.trf.mp_k8.succ}\%.
-Both gains have intervals above zero and recur on the official test states in Table~\ref{tab:main}, which confirms \hyp{2}.
-At a fixed budget the score grows monotonically as steps are traded for candidates in Figure~\ref{fig:budget}c, and sixteen 5-step candidates reach success rates of \N{h.cnn.mp_k16_n5.succ}\% and \N{h.trf.mp_k16_n5.succ}\%.
-The candidates are denoised in one batch, so a decision including the look-ahead is \N{lat.cnn.speedup} and \N{lat.trf.speedup} times faster than the baseline.
+Both score gains have intervals above zero and recur on the official test states in Table~\ref{tab:main}, which confirms \hyp{2}.
+At a budget of at most 100 NFE the score grows monotonically as steps are traded for candidates in Figure~\ref{fig:budget}c, and sixteen 5-step candidates reach success rates of \N{h.cnn.mp_k16_n5.succ}\% and \N{h.trf.mp_k16_n5.succ}\%.
+The candidates are denoised in one batch, so an $8{\times}10$ decision with its look-ahead is \N{lat.cnn.speedup} and \N{lat.trf.speedup} times faster than the baseline.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_why.pdf}
-\caption{\textbf{Ablations and imagined progress.} (a)~Paired score difference to the baseline on held-out states for other rewards and proposals. The arrow marks a value beyond the axis. (b)~Imagined against true change of the block--goal distance over one executed chunk at \N{im.n} development decisions.}
+\caption{\textbf{Ablations and imagined progress.} (a)~Score difference to the baseline on held-out states for other rewards and proposals. (b)~Imagined against true change of the goal distance over one chunk at \N{im.n} development decisions. An arrow in (a) and \N{im.clip}\% of the points in (b) lie beyond the axes.}
 \label{fig:why}
 \end{figure}
 
 \para{Ablations.}
-Figure~\ref{fig:why}a changes one ingredient of the planner at a time.
-Diversity and selection are needed together.
-A single tempered sample and the reward-free medoid of the candidates both score below the baseline, and without tempering the gain shrinks to \N{h.cnn.mp_k8_tau1.d} and \N{h.trf.mp_k8_tau1.d}.
+Figure~\ref{fig:why}a varies the reward and the proposal on held-out states.
+Diversity helps only together with selection.
+A single tempered sample in Figure~\ref{fig:budget}b and the medoid, the most central candidate, both score below the baseline, and without tempering the gain shrinks to \N{h.cnn.mp_k8_tau1.d} and \N{h.trf.mp_k8_tau1.d}.
 The reward has to be dense.
 With the sparse coverage reward, under which all candidates tie at zero far from the target, the CNN falls below the baseline.
-The model has to be accurate.
+Success needs an accurate model.
 A wrong pusher radius or 10\,px of keypoint noise per candidate retains most of the score gain but at most a fifth of the gain in success rate, which suggests that finishing the task needs precision.
 The policy prior matters as well, since random straight-line chunks ranked by the same model score far below the baseline.
 
@@ -240,7 +240,7 @@ Why the ranking loses this much in closed loop remains open.
 \para{Remaining failures.}
 Per-step traces show that most remaining failures of the planner are near-misses with a score of at least 0.9.
 In these episodes of the CNN the block ends a median of \N{fa.cnn.mp_k8.near.tr}\,px and \N{fa.cnn.mp_k8.near.rot}$^\circ$ from the goal pose, while the pusher touches it in only \N{fa.cnn.mp_k8.near.contact}\% of the last 5\,s.
-The proposals thus seem to lack a finishing push, which selection cannot add.
+A finishing push is thus missing, whether the proposals lack it or the selection loses it.
 
 \section{Conclusion}
 
@@ -251,7 +251,7 @@ The evidence is also limited to one simulated task with state observations, and 
 
 \para{Compute and code.}
 All experiments are inference only and took about 6 GPU-hours on one RTX PRO 6000.
-The repository\ifx\repourl\empty\else\ at \url{\repourl}\fi\ contains the frozen protocol, all configurations, the per-episode results with seeds, and one command per figure and table.
+The frozen protocol, all configurations, the per-episode results with seeds, and one command per figure and table are in the repository\ifx\repourl\empty\else\ at \url{\repourl}\fi.
 
 \para{Use of generative AI.}
 OpenAI Codex set up the environment and ran a first single-seed evaluation.

@@ -90,6 +90,8 @@ ax.plot(LIM, LIM, "-", color=INK2, lw=0.7, zorder=2)
 ax.scatter(dt.ravel(), di.ravel(), s=1.3, color=MUTED, alpha=0.25, lw=0, zorder=3)
 ax.scatter(dt[ar, pick], di[ar, pick], s=1.9, color=BLUE, alpha=0.6, lw=0, zorder=4)
 ax.set_xlim(*LIM); ax.set_ylim(*LIM); ax.set_aspect("equal")
+outside = float(np.mean((dt < LIM[0]) | (dt > LIM[1]) | (di < LIM[0]) | (di > LIM[1])))    # points that the axes cut off
+(HERE / "out" / "fig_why.json").write_text(json.dumps({"scatter_limits_px": LIM, "scatter_points_outside_axes": outside}, indent=1))
 ax.set_xticks([-60, -40, -20, 0, 20]); ax.set_yticks([-60, -40, -20, 0, 20])
 ax.set_xticklabels(["−60", "−40", "−20", "0", "20"]); ax.set_yticklabels(["−60", "−40", "−20", "0", "20"])
 ax.set_xlabel("true change of goal distance (px)", labelpad=2.5)

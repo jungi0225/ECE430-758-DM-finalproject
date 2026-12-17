@@ -1,4 +1,4 @@
-"""Write every number of the report from the stored analysis outputs (no number is typed by hand).
+"""Write every result that the report quotes from the stored analysis outputs (no result of our runs is typed by hand).
 
   python analysis/paper_numbers.py      -> paper/numbers.tex, paper/tab_repro.tex, paper/tab_main.tex
 
@@ -64,7 +64,7 @@ N["depth.best.dci"] = f"{sgn(r['diff'])} {ci(*r['diff_ci'])}"
 N["depth.best.steps"] = best[2].rsplit("_", 1)[1]
 assert best[1] == "trf" and best[2].startswith("dpmpp_trail"), best     # the text names this configuration
 N["depth.cnn.best"] = sgn(max(r["diff"] for tag, r in S["hold"]["cnn"].items() if FEW.fullmatch(tag)))
-assert max(r["diff"] for tag, r in S["hold"]["cnn"].items() if FEW.fullmatch(tag)) < 0     # "no few-step sampler improves the CNN"
+assert max(r["diff"] for tag, r in S["hold"]["cnn"].items() if FEW.fullmatch(tag)) < 0     # "no few-step sampler improves the CNN there" (held-out)
 
 # how much narrower the protocol's per-checkpoint resampling is than the joint resampling that is reported
 _nar = [1 - (r["diff_ci_protocol"][1] - r["diff_ci_protocol"][0]) / (r["diff_ci"][1] - r["diff_ci"][0])
@@ -118,6 +118,11 @@ N["r.se"] = f"{max(R[a]['ours_se_sampling'] for a in ARCHS):.3f}"
 N["r.sdlo"] = f"{min(R[a]['sd_single_eval'][0] for a in ARCHS):.3f}"
 N["r.sdhi"] = f"{max(R[a]['sd_single_eval'][1] for a in ARCHS):.3f}"
 N["r.nclean"] = str(sum(c["frac_seeds_at_or_above_logged"] == 0 for a in ARCHS for c in R[a]["per_ckpt"]))
+# the other checkpoints: number of re-evaluations that lie below the logged score, e.g. "18 and 16"
+_below = [round((1 - c["frac_seeds_at_or_above_logged"]) * c["n_sampling_seeds"]) for a in ARCHS for c in R[a]["per_ckpt"]
+          if c["frac_seeds_at_or_above_logged"] > 0]
+assert len(_below) == 2 and all(c["n_sampling_seeds"] == 20 for a in ARCHS for c in R[a]["per_ckpt"])
+N["r.partial.below"] = " and ".join(str(b) for b in _below)
 N["r.nevals"] = str(R["cnn"]["per_ckpt"][0]["n_log_evals"])
 
 # ------------------------------------------------------------------ latency, time to success
@@ -156,6 +161,7 @@ N["im.first"] = f"{-I['first_candidate']['true_change_px']:.1f}"
 N["im.oracle"] = f"{-I['oracle']['true_change_of_selected_px']:.1f}"
 N["im.spearman"] = f"{j['spearman_within_decision_informative']:.2f}"
 N["im.top"] = pct(j["top1_agreement_informative"])
+N["im.clip"] = pct(json.loads((OUT / "fig_why.json").read_text())["scatter_points_outside_axes"])   # written by fig_why.py
 
 # ------------------------------------------------------------------ failure anatomy (analysis/failure_anatomy.py)
 fa = OUT / "failure_anatomy.json"
