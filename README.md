@@ -1,8 +1,9 @@
 # Breadth over Depth: Model-Predictive Best-of-K Sampling for Diffusion Policy on Push-T
 
 Mini-project for *430.758 Generative Diffusion Models* (Fall 2026): reproduce one method, extend it
-one step, write a four-page report. `bash make_paper.sh` rebuilds the report (`paper/main.pdf`)
-from the stored results; the submitted PDF itself is not stored here.
+one step, write a four-page report. This repository holds the code, the stored results and the
+generated figures, tables and numbers of the report; the report itself is submitted separately.
+`bash make_paper.sh` regenerates every figure, table and number from the stored results.
 
 **Reproduction.** Diffusion Policy (Chi et al., RSS 2023) on the Push-T state task, from the six
 checkpoints released by the authors. With 20 sampling seeds the policies score 0.909 (CNN) and
@@ -30,7 +31,7 @@ control with a diffusion proposal, not a better behaviour-cloned policy.
 ## Layout
 
 ```
-paper/                 report: main.tex, refs.bib, generated numbers.tex / tab_*.tex, figs/
+paper/                 generated figures (figs/), table bodies (tab_*.tex) and numbers (numbers.tex) of the report
 improve/dpx/           evaluation harness (samplers, planner, environment pool, statistics)
 improve/methods/       every method configuration that was run (JSON)
 improve/protocol_final.json   confirmatory protocol, frozen before the runs it describes
@@ -69,7 +70,7 @@ cd improve
 ## One command per figure and table
 
 All commands run in `improve/` and read the stored per-episode results; none needs the GPU.
-`bash make_paper.sh` (in the repository root) runs all of them and rebuilds the PDF.
+`bash make_paper.sh` (in the repository root) runs all of them.
 
 | Item in the report | Command | Output |
 |---|---|---|
@@ -81,10 +82,9 @@ All commands run in `improve/` and read the stored per-episode results; none nee
 | Figure 4 (ablation, imagination) | `../.venv/bin/python analysis/fig_why.py` | `paper/figs/fig_why.pdf`, `analysis/out/fig_why.json` |
 | Section 4, "Remaining failures" | `../.venv/bin/python analysis/failure_anatomy.py` | `analysis/out/failure_anatomy.json` |
 | every number in the text, table bodies | `../.venv/bin/python analysis/paper_numbers.py` | `paper/numbers.tex`, `paper/tab_*.tex` |
-| the PDF | `bash ../paper/build.sh` | `paper/main.pdf` |
 
-No result of our runs is typed by hand: the LaTeX source refers to keys of `paper/numbers.tex`,
-and an unknown key stops the build. `analysis/paper_numbers.py` also asserts the statements that the
+No result of our runs is typed by hand: the LaTeX source of the report refers to keys of
+`paper/numbers.tex`, and an unknown key stops its build. `analysis/paper_numbers.py` also asserts the statements that the
 report makes in words (for example "grows monotonically").
 
 ## Re-running the experiments (GPU)
@@ -175,5 +175,3 @@ results and the text.
 
 - Diffusion Policy code and checkpoints: Chi et al., <https://diffusion-policy.cs.columbia.edu>
   (code under the MIT license; fetched by `setup.sh`, not included).
-- `paper/neurips_2026.sty`: the official NeurIPS 2026 style file, unmodified. The report is a
-  course report typeset with this style, not a NeurIPS submission.

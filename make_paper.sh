@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Regenerate every table, figure and number of the report from the stored per-episode results
-# (CPU only, about a minute), then build paper/main.pdf if pdflatex is installed.
+# (CPU only, about a minute).  The LaTeX source of the report is not part of the repository; where it
+# is present next to the generated files (paper/build.sh), the PDF is rebuilt as well.
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 cd "$ROOT/improve"
@@ -15,4 +16,4 @@ $PY analysis/fig_method.py                                                   # F
 $PY analysis/fig_budget.py                                                   # Figure 3
 $PY analysis/fig_why.py                                                      # Figure 4
 $PY analysis/paper_numbers.py                                                # paper/numbers.tex, table bodies
-if command -v pdflatex > /dev/null; then bash ../paper/build.sh; else echo "pdflatex not found: figures and numbers are updated, PDF not rebuilt"; fi
+if [ -f ../paper/build.sh ] && command -v pdflatex > /dev/null; then bash ../paper/build.sh; fi

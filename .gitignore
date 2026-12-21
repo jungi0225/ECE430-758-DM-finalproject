@@ -23,9 +23,13 @@ __pycache__/
 /improve/results/dev_*/*__traces.npz
 /improve/analysis/out/explain/explain_ko.png
 /paper/build/
-# the submitted PDF carries the student ID, which stays out of the public repository;
-# `bash make_paper.sh` rebuilds the PDF without that line
+# the report itself (LaTeX source, PDF) is submitted separately and is not part of the repository;
+# only the generated figures, table bodies and numbers are tracked
 /paper/main.pdf
+/paper/main.tex
+/paper/refs.bib
+/paper/neurips_2026.sty
+/paper/build.sh
 /paper/author_private.tex
 /paper/*.aux
 /paper/*.log

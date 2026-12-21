@@ -6,7 +6,7 @@ One dot = the mean score over the checkpoint's 50 test states for one sampling s
 results/final_test/*__ddpm100.json).  Diamond = the score logged for the same weights during
 training (analysis/out/repro.json, taken from the public logs.json.txt of each run).
 
-The figure stands next to Table 1 (paper/main.tex) and is drawn at its size on the page.  W_PT is
+The figure stands next to Table 1 of the report and is drawn at its size on the page.  W_PT is
 the width of its column.  H_PT makes the figure with its two-line caption as tall as the table with
 its caption, so that both blocks start and end at the same height: the table block is 104.6 pt tall
 and the last line of the figure caption sits 25.5 pt below the figure.
